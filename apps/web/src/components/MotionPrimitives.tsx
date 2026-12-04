@@ -119,8 +119,8 @@ export function KpiSparkline({
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={{ pathLength: 0, opacity: 0.4 }}
-        animate={{ pathLength: 1, opacity: 1 }}
+        initial={{ opacity: 0.4 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.75, ease: EASE_OUT }}
       />
     </svg>

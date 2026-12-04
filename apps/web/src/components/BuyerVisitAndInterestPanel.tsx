@@ -31,7 +31,7 @@ function isVisitDayOrPast(isoString: string): boolean {
 export function BuyerVisitAndInterestPanel({
   token,
   propertyId,
-  propertyTitle,
+  propertyTitle: _propertyTitle,
   isSold,
 }: BuyerVisitAndInterestPanelProps) {
   const [interest, setInterest] = useState<PropertyInterestItem | null>(null);

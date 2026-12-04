@@ -989,7 +989,8 @@ describe("Empty default images and card-scoped auction closed status", () => {
     await waitFor(() => {
       expect(capturedAuctionBody).not.toBeNull();
     });
-    expect(capturedAuctionBody?.property_id).toBe("prop-sched-1");
-    expect(typeof capturedAuctionBody?.starts_at).toBe("string");
+    const body = capturedAuctionBody as { property_id?: string; starts_at?: string } | null;
+    expect(body?.property_id).toBe("prop-sched-1");
+    expect(typeof body?.starts_at).toBe("string");
   });
 });
