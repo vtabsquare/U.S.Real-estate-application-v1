@@ -22,8 +22,14 @@ services:
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
-      - key: SUPABASE_JWT_SECRET
+      - key: SUPABASE_JWT_AUDIENCE
+        value: authenticated
+      - key: SUPABASE_JWT_ISSUER
         sync: false
+      - key: SUPABASE_JWKS_URL
+        sync: false
+      - key: SUPABASE_MEDIA_BUCKET
+        value: property-media
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL

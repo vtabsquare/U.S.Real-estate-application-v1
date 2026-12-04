@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -53,6 +53,16 @@ class Settings(BaseSettings):
         if value == "*":
             raise ValueError("Wildcard CORS origin '*' is not permitted.")
         return value.rstrip("/")
+
+    @model_validator(mode="after")
+    def derive_supabase_auth_urls(self) -> "Settings":
+        base = self.SUPABASE_URL.rstrip("/")
+        if base != "http://127.0.0.1:54321":
+            if self.SUPABASE_JWT_ISSUER == "http://127.0.0.1:54321/auth/v1":
+                self.SUPABASE_JWT_ISSUER = f"{base}/auth/v1"
+            if self.SUPABASE_JWKS_URL == "http://127.0.0.1:54321/auth/v1/.well-known/jwks.json":
+                self.SUPABASE_JWKS_URL = f"{base}/auth/v1/.well-known/jwks.json"
+        return self
 
 
 @lru_cache
